@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محمّل الريلز - بدون علامة مائية</title>
+  <style>
+    :root {
+      --bg-1: #0f0c29;
+      --bg-2: #302b63;
+      --bg-3: #24243e;
+      --card: rgba(255, 255, 255, 0.08);
+      --border: rgba(255, 255, 255, 0.16);
+      --text: #ffffff;
+      --muted: #c8c6e0;
+      --accent-1: #f58529;
+      --accent-2: #dd2a7b;
+      --accent-3: #8134af;
+      --success: #22c55e;
+      --error: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Kufi Arabic", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-1), var(--bg-2), var(--bg-3));
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 22px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(221, 42, 123, 0.2);
+      border: 1px solid rgba(221, 42, 123, 0.45);
+      color: #ffb3d6;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-size: 24px;
+      font-weight: 800;
+      margin-bottom: 8px;
+      background: linear-gradient(90deg, #ffbe76, #ff6b9d, #c56cf0);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p.subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    input[type="url"] {
+      flex: 1;
+      height: 50px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(0, 0, 0, 0.28);
+      color: var(--text);
+      padding: 0 14px;
+      font-size: 14px;
+      outline: none;
+      direction: ltr;
+      text-align: left;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input[type="url"]:focus {
+      border-color: #ff6b9d;
+      box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.2);
+    }
+
+    .paste-btn {
+      height: 50px;
+      padding: 0 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.12);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.2s;
+    }
+
+    .paste-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .download-btn {
+      width: 100%;
+      height: 54px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3));
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s, opacity 0.2s;
+      box-shadow: 0 10px 25px rgba(221, 42, 123, 0.35);
+    }
+
+    .download-btn:active {
+      transform: scale(0.98);
+    }
+
+    .download-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .status {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      display: none;
+    }
+
+    .status.info {
+      display: block;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #bfdbfe;
+    }
+
+    .status.success {
+      display: block;
+      background: rgba(34, 197, 94, 0.16);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+    }
+
+    .status.error {
+      display: block;
+      background: rgba(239, 68, 68, 0.16);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      color: #fecaca;
+    }
+
+    .preview-box {
+      margin-top: 18px;
+      display: none;
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .preview-box.active {
+      display: block;
+    }
+
+    video {
+      width: 100%;
+      max-height: 360px;
+      border-radius: 12px;
+      background: #000;
+      margin-bottom: 12px;
+    }
+
+    .save-link {
+      display: inline-block;
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--success);
+      color: #052e16;
+      font-weight: 800;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    .footer-note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <span class="badge">Instagram Reels Downloader</span>
+    <h1>حمّل الريلز بضغطة واحدة</h1>
+    <p class="subtitle">
+      الصق رابط الريلز من إنستغرام هنا لمعاينته وحفظه مباشرة على جوالك بدون أي علامة مائية.
+    </p>
+
+    <form id="reelForm" class="input-group">
+      <div class="input-row">
+        <input
+          id="reelUrl"
+          type="url"
+          placeholder="https://www.instagram.com/reel/..."
+          required
+        />
+        <button type="button" id="pasteBtn" class="paste-btn">لصق</button>
+      </div>
+      <button type="submit" id="submitBtn" class="download-btn">
+        <span>تحميل الريلز الآن</span>
+      </button>
+    </form>
+
+    <div id="statusBox" class="status"></div>
+
+    <div id="previewBox" class="preview-box">
+      <video id="videoPreview" controls playsinline></video>
+      <a id="directSaveBtn" class="save-link" download="instagram-reel.mp4">
+        حفظ الفيديو على الجوال
+      </a>
+    </div>
+
+    <p class="footer-note">
+      يعمل مع الحسابات والمنشورات العامة فقط. يرجى احترام حقوق الملكية لأصحاب المحتوى.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById("reelForm");
+    const urlInput = document.getElementById("reelUrl");
+    const pasteBtn = document.getElementById("pasteBtn");
+    const submitBtn = document.getElementById("submitBtn");
+    const statusBox = document.getElementById("statusBox");
+    const previewBox = document.getElementById("previewBox");
+    const videoPreview = document.getElementById("videoPreview");
+    const directSaveBtn = document.getElementById("directSaveBtn");
+
+    function setStatus(type, message) {
+      statusBox.className = `status ${type}`;
+      statusBox.textContent = message;
+    }
+
+    function isValidInstagramUrl(url) {
+      try {
+        const parsed = new URL(url.trim());
+        return (
+          parsed.hostname.includes("instagram.com") &&
+          (parsed.pathname.includes("/reel/") ||
+            parsed.pathname.includes("/reels/") ||
+            parsed.pathname.includes("/p/"))
+        );
+      } catch {
+        return false;
+      }
+    }
+
+    pasteBtn.addEventListener("click", async () => {
+      try {
+        const text = await navigator.clipboard.readText();
+        if (text) {
+          urlInput.value = text.trim();
+          setStatus("info", "تم لصق الرابط من الحافظة.");
+        }
+      } catch {
+        setStatus("error", "تعذّر الوصول للحافظة تلقائياً؛ الصق الرابط يدوياً في الحقل.");
+      }
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const targetUrl = urlInput.value.trim();
+
+      if (!isValidInstagramUrl(targetUrl)) {
+        setStatus("error", "يرجى إدخال رابط صحيح لـ Reel أو منشور من إنستغرام.");
+        return;
+      }
+
+      previewBox.classList.remove("active");
+      submitBtn.disabled = true;
+      setStatus("info", "جاري جلب الفيديو وتجهيز التحميل...");
+
+      try {
+        const response = await fetch("/api/download", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ url: targetUrl }),
+        });
+
+        const data = await response.json();
+
+        if (!response.ok || !data.videoUrl) {
+          throw new Error(data.error || "تعذّر استخراج الفيديو من الرابط.");
+        }
+
+        videoPreview.src = data.videoUrl;
+        directSaveBtn.href = data.videoUrl;
+        directSaveBtn.setAttribute("download", data.filename || "reel.mp4");
+        previewBox.classList.add("active");
+        setStatus("success", "الفيديو جاهز! يمكنك معاينته أو الضغط على زر الحفظ.");
+      } catch (err) {
+        setStatus("error", err.message || "حدث خطأ أثناء معالجة الرابط.");
+      } finally {
+        submitBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+  </html>
+  
